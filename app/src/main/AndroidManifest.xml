@@ -14,6 +14,11 @@
         <activity
             android:name=".AddSubjectActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".SubjectsActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">

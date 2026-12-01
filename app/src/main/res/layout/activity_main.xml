@@ -78,8 +78,10 @@
             android:layout_marginTop="22dp"
             android:orientation="horizontal">
 
+
             <!-- Subjects Card -->
             <LinearLayout
+                android:id="@+id/cardSubjects"
                 android:layout_width="0dp"
                 android:layout_height="115dp"
                 android:layout_weight="1"
@@ -87,7 +89,9 @@
                 android:background="#EEEAFE"
                 android:gravity="center_vertical"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="16dp"
+                android:clickable="true"
+                android:focusable="true">
 
                 <TextView
                     android:layout_width="wrap_content"
