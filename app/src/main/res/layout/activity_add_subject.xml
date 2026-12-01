@@ -52,7 +52,10 @@
             android:textSize="15sp"
             android:singleLine="true"
             android:inputType="textCapWords"
-            android:backgroundTint="#6C63FF"/>
+            android:backgroundTint="#6C63FF"
+            android:textColor="#E91E63"
+            android:textColorHint="#F48FB1"/>
+
 
         <!-- Lecturer Name Label -->
         <TextView
@@ -75,7 +78,9 @@
             android:textSize="15sp"
             android:singleLine="true"
             android:inputType="textCapWords"
-            android:backgroundTint="#6C63FF"/>
+            android:backgroundTint="#6C63FF"
+            android:textColor="#E91E63"
+            android:textColorHint="#F48FB1"/>
 
         <!-- Colour Tag Label -->
         <TextView
