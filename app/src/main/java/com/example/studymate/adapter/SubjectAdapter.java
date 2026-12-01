@@ -1,0 +1,103 @@
+package com.example.studymate.adapter;
+
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.studymate.R;
+import com.example.studymate.data.entity.Subject;
+
+import java.util.List;
+
+public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectViewHolder> {
+
+    private List<Subject> subjectList;
+
+    public SubjectAdapter(List<Subject> subjectList) {
+        this.subjectList = subjectList;
+    }
+
+    @NonNull
+    @Override
+    public SubjectViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_subject, parent, false);
+
+        return new SubjectViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull SubjectViewHolder holder, int position) {
+
+        Subject subject = subjectList.get(position);
+
+        holder.txtSubjectName.setText(subject.getSubjectName());
+
+        if (subject.getLecturerName() == null ||
+                subject.getLecturerName().trim().isEmpty()) {
+
+            holder.txtLecturerName.setText("Lecturer not added");
+
+        } else {
+
+            holder.txtLecturerName.setText(
+                    "Lecturer: " + subject.getLecturerName()
+            );
+        }
+
+        String colorName = subject.getSubjectColor();
+
+        int color;
+
+        switch (colorName) {
+            case "Blue":
+                color = Color.parseColor("#64B5F6");
+                break;
+
+            case "Green":
+                color = Color.parseColor("#81C784");
+                break;
+
+            case "Orange":
+                color = Color.parseColor("#FFB74D");
+                break;
+
+            case "Pink":
+                color = Color.parseColor("#F06292");
+                break;
+
+            case "Purple":
+            default:
+                color = Color.parseColor("#A78BFA");
+                break;
+        }
+
+        holder.viewSubjectColor.setBackgroundColor(color);
+    }
+
+    @Override
+    public int getItemCount() {
+        return subjectList.size();
+    }
+
+    public static class SubjectViewHolder extends RecyclerView.ViewHolder {
+
+        TextView txtSubjectName;
+        TextView txtLecturerName;
+        View viewSubjectColor;
+
+        public SubjectViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            txtSubjectName = itemView.findViewById(R.id.txtSubjectName);
+            txtLecturerName = itemView.findViewById(R.id.txtLecturerName);
+            viewSubjectColor = itemView.findViewById(R.id.viewSubjectColor);
+        }
+    }
+}

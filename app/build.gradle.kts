@@ -39,6 +39,8 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.constraintlayout)
 
+    implementation(libs.recyclerview)
+
     // Room Database
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
