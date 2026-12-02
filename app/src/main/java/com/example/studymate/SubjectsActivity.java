@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -33,13 +34,17 @@ public class SubjectsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_subjects);
 
         recyclerSubjects = findViewById(R.id.recyclerSubjects);
         txtSubjectListCount = findViewById(R.id.txtSubjectListCount);
         btnAddNewSubject = findViewById(R.id.btnAddNewSubject);
 
-        database = StudyMateDatabase.getInstance(getApplicationContext());
+        database = StudyMateDatabase.getInstance(
+                getApplicationContext()
+        );
+
         databaseExecutor = Executors.newSingleThreadExecutor();
 
         subjectList = new ArrayList<>();
@@ -48,20 +53,29 @@ public class SubjectsActivity extends AppCompatActivity {
                 new LinearLayoutManager(this)
         );
 
-        subjectAdapter = new SubjectAdapter(subjectList);
+        // Initialize Subject Adapter with Delete Listener
+        subjectAdapter = new SubjectAdapter(
+                subjectList,
+                subject -> deleteSubject(subject)
+        );
+
         recyclerSubjects.setAdapter(subjectAdapter);
 
+        // Add New Subject Button
         btnAddNewSubject.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     SubjectsActivity.this,
                     AddSubjectActivity.class
             );
+
             startActivity(intent);
         });
 
         loadSubjects();
     }
 
+    // Load Subjects from Database
     private void loadSubjects() {
 
         databaseExecutor.execute(() -> {
@@ -81,6 +95,29 @@ public class SubjectsActivity extends AppCompatActivity {
                 );
 
             });
+        });
+    }
+
+    // Delete Subject from Database
+    private void deleteSubject(Subject subject) {
+
+        databaseExecutor.execute(() -> {
+
+            database.subjectDao().deleteSubject(subject);
+
+            runOnUiThread(() -> {
+
+                Toast.makeText(
+                        SubjectsActivity.this,
+                        "Subject deleted successfully!",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                // Refresh Subjects List
+                loadSubjects();
+
+            });
+
         });
     }
 

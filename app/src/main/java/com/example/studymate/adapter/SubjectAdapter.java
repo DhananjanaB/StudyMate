@@ -1,10 +1,12 @@
 package com.example.studymate.adapter;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -20,8 +22,19 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
 
     private List<Subject> subjectList;
 
-    public SubjectAdapter(List<Subject> subjectList) {
+    // Interface for deleting a subject
+    public interface OnSubjectDeleteListener {
+        void onDeleteSubject(Subject subject);
+    }
+
+    private OnSubjectDeleteListener deleteListener;
+
+    public SubjectAdapter(
+            List<Subject> subjectList,
+            OnSubjectDeleteListener deleteListener) {
+
         this.subjectList = subjectList;
+        this.deleteListener = deleteListener;
     }
 
     @NonNull
@@ -83,7 +96,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
 
         holder.viewSubjectColor.setBackgroundColor(color);
 
-        // Open Edit Subject Screen when a subject is clicked
+        // Open Edit Subject Screen
         holder.itemView.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -94,6 +107,29 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
             intent.putExtra("subjectId", subject.getSubjectId());
 
             v.getContext().startActivity(intent);
+
+        });
+
+        // Delete Subject Button
+        holder.btnDeleteSubject.setOnClickListener(v -> {
+
+            new AlertDialog.Builder(v.getContext())
+                    .setTitle("Delete Subject")
+                    .setMessage(
+                            "Are you sure you want to delete "
+                                    + subject.getSubjectName() + "?"
+                    )
+                    .setPositiveButton("Delete", (dialog, which) -> {
+
+                        if (deleteListener != null) {
+                            deleteListener.onDeleteSubject(subject);
+                        }
+
+                    })
+                    .setNegativeButton("Cancel", (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
 
         });
     }
@@ -107,14 +143,20 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
 
         TextView txtSubjectName;
         TextView txtLecturerName;
+
         View viewSubjectColor;
+
+        Button btnDeleteSubject;
 
         public SubjectViewHolder(@NonNull View itemView) {
             super(itemView);
 
             txtSubjectName = itemView.findViewById(R.id.txtSubjectName);
             txtLecturerName = itemView.findViewById(R.id.txtLecturerName);
+
             viewSubjectColor = itemView.findViewById(R.id.viewSubjectColor);
+
+            btnDeleteSubject = itemView.findViewById(R.id.btnDeleteSubject);
         }
     }
 }
