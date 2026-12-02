@@ -15,7 +15,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.studymate.data.database.StudyMateDatabase;
+import com.example.studymate.data.entity.Exam;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -23,6 +29,8 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView txtSubjectCount;
     private TextView txtPendingCount;
+    private TextView txtExamName;
+    private TextView txtExamCountdown;
 
     private StudyMateDatabase database;
     private ExecutorService databaseExecutor;
@@ -32,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         EdgeToEdge.enable(this);
-
         setContentView(R.layout.activity_main);
 
         ViewCompat.setOnApplyWindowInsetsListener(
@@ -53,83 +60,67 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
-        // Initialize Database
         database = StudyMateDatabase.getInstance(
                 getApplicationContext()
         );
 
-        // Initialize Executor
         databaseExecutor = Executors.newSingleThreadExecutor();
 
-        // Connect TextViews
         txtSubjectCount = findViewById(R.id.txtSubjectCount);
         txtPendingCount = findViewById(R.id.txtPendingCount);
+        txtExamName = findViewById(R.id.txtExamName);
+        txtExamCountdown = findViewById(R.id.txtExamCountdown);
 
-        // Add Subject Button
         Button btnAddSubject = findViewById(R.id.btnAddSubject);
 
         btnAddSubject.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     MainActivity.this,
                     AddSubjectActivity.class
-            );
-            startActivity(intent);
+            ));
         });
 
-        // Add Task Button
         Button btnAddTask = findViewById(R.id.btnAddTask);
 
         btnAddTask.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     MainActivity.this,
                     AddAssignmentActivity.class
-            );
-            startActivity(intent);
+            ));
         });
 
-        // Subjects Card Navigation
         LinearLayout cardSubjects = findViewById(R.id.cardSubjects);
 
         cardSubjects.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     MainActivity.this,
                     SubjectsActivity.class
-            );
-            startActivity(intent);
+            ));
         });
 
-        // Pending Tasks Card Navigation
         View cardPendingTasks = findViewById(R.id.cardPendingTasks);
 
         cardPendingTasks.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     MainActivity.this,
                     AssignmentsActivity.class
-            );
-            startActivity(intent);
+            ));
         });
 
-        // Exam Countdown Navigation
-        TextView txtExamName = findViewById(R.id.txtExamName);
-        TextView txtExamCountdown = findViewById(R.id.txtExamCountdown);
-
         View.OnClickListener examClickListener = v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     MainActivity.this,
                     ExamsActivity.class
-            );
-            startActivity(intent);
+            ));
         };
 
         txtExamName.setOnClickListener(examClickListener);
         txtExamCountdown.setOnClickListener(examClickListener);
 
-        // Load Counts
-        loadCounts();
+        loadDashboardData();
     }
 
-    // Load Subject and Pending Assignment Counts
-    private void loadCounts() {
+    private void loadDashboardData() {
 
         databaseExecutor.execute(() -> {
 
@@ -138,6 +129,9 @@ public class MainActivity extends AppCompatActivity {
 
             int pendingCount =
                     database.assignmentDao().getPendingAssignmentCount();
+
+            List<Exam> examList =
+                    database.examDao().getUpcomingExams();
 
             runOnUiThread(() -> {
 
@@ -149,9 +143,81 @@ public class MainActivity extends AppCompatActivity {
                         String.format("%02d", pendingCount)
                 );
 
+                updateExamCountdown(examList);
             });
-
         });
+    }
+
+    private void updateExamCountdown(List<Exam> examList) {
+
+        SimpleDateFormat dateFormat =
+                new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+        dateFormat.setLenient(false);
+
+        Calendar today = Calendar.getInstance();
+
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        Exam nextExam = null;
+        long minimumDifference = Long.MAX_VALUE;
+
+        for (Exam exam : examList) {
+
+            try {
+
+                Date examDate = dateFormat.parse(exam.getExamDate());
+
+                if (examDate == null) {
+                    continue;
+                }
+
+                Calendar examCalendar = Calendar.getInstance();
+                examCalendar.setTime(examDate);
+
+                examCalendar.set(Calendar.HOUR_OF_DAY, 0);
+                examCalendar.set(Calendar.MINUTE, 0);
+                examCalendar.set(Calendar.SECOND, 0);
+                examCalendar.set(Calendar.MILLISECOND, 0);
+
+                long difference =
+                        examCalendar.getTimeInMillis()
+                                - today.getTimeInMillis();
+
+                if (difference >= 0 && difference < minimumDifference) {
+
+                    minimumDifference = difference;
+                    nextExam = exam;
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        if (nextExam == null) {
+
+            txtExamName.setText("No Upcoming Exams");
+            txtExamCountdown.setText("Add your next examination");
+
+            return;
+        }
+
+        long daysLeft =
+                minimumDifference / (24 * 60 * 60 * 1000);
+
+        txtExamName.setText(nextExam.getExamName());
+
+        if (daysLeft == 0) {
+            txtExamCountdown.setText("Exam is Today!");
+        } else if (daysLeft == 1) {
+            txtExamCountdown.setText("1 Day Remaining");
+        } else {
+            txtExamCountdown.setText(daysLeft + " Days Remaining");
+        }
     }
 
     @Override
@@ -159,7 +225,7 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
 
         if (databaseExecutor != null) {
-            loadCounts();
+            loadDashboardData();
         }
     }
 
