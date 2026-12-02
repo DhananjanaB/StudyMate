@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/subject_item_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Assignment Title and Status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txtAssignmentTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Assignment Title"
+            android:textColor="#263238"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtAssignmentStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#FFF3E0"
+            android:padding="6dp"
+            android:text="Pending"
+            android:textColor="#EF6C00"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Subject Name -->
+    <TextView
+        android:id="@+id/txtAssignmentSubject"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Subject: Database Management Systems"
+        android:textColor="#78909C"
+        android:textSize="14sp" />
+
+    <!-- Due Date -->
+    <TextView
+        android:id="@+id/txtAssignmentDueDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Due Date: 2026-12-10"
+        android:textColor="#546E7A"
+        android:textSize="14sp" />
+
+    <!-- Due Time -->
+    <TextView
+        android:id="@+id/txtAssignmentDueTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Due Time: 10:00"
+        android:textColor="#546E7A"
+        android:textSize="14sp" />
+
+    <!-- Complete Checkbox -->
+    <CheckBox
+        android:id="@+id/checkAssignmentCompleted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:buttonTint="#E91E63"
+        android:text="Mark as completed"
+        android:textColor="#455A64"
+        android:textSize="14sp" />
+
+    <!-- Delete Button -->
+    <Button
+        android:id="@+id/btnDeleteAssignment"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_gravity="end"
+        android:backgroundTint="#FCE4EC"
+        android:text="Delete"
+        android:textAllCaps="false"
+        android:textColor="#E91E63" />
+
+</LinearLayout>

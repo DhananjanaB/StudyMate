@@ -2,6 +2,7 @@ package com.example.studymate;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -103,6 +104,20 @@ public class MainActivity extends AppCompatActivity {
 
         });
 
+        // Pending Tasks Card Navigation
+        View cardPendingTasks = findViewById(R.id.cardPendingTasks);
+
+        cardPendingTasks.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    AssignmentsActivity.class
+            );
+
+            startActivity(intent);
+
+        });
+
         // Load Subject Count
         loadSubjectCount();
 
@@ -146,4 +161,5 @@ public class MainActivity extends AppCompatActivity {
         }
 
     }
+
 }
