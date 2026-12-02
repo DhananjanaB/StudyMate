@@ -21,6 +21,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity {
 
     private TextView txtSubjectCount;
+    private TextView txtPendingCount;
 
     private StudyMateDatabase database;
 
@@ -52,15 +53,17 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
-        // Initialize Database and Executor
+        // Initialize Database
         database = StudyMateDatabase.getInstance(
                 getApplicationContext()
         );
 
+        // Initialize Executor
         databaseExecutor = Executors.newSingleThreadExecutor();
 
-        // Subject Count TextView
+        // Connect TextViews
         txtSubjectCount = findViewById(R.id.txtSubjectCount);
+        txtPendingCount = findViewById(R.id.txtPendingCount);
 
         // Add Subject Button
         Button btnAddSubject = findViewById(R.id.btnAddSubject);
@@ -73,7 +76,6 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
-
         });
 
         // Add Task Button
@@ -87,7 +89,6 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
-
         });
 
         // Subjects Card Navigation
@@ -101,7 +102,6 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
-
         });
 
         // Pending Tasks Card Navigation
@@ -115,20 +115,22 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
-
         });
 
-        // Load Subject Count
-        loadSubjectCount();
-
+        // Load Counts
+        loadCounts();
     }
 
-    // Load Subject Count from Room Database
-    private void loadSubjectCount() {
+    // Load Subject and Pending Assignment Counts
+    private void loadCounts() {
 
         databaseExecutor.execute(() -> {
 
-            int subjectCount = database.subjectDao().getSubjectCount();
+            int subjectCount =
+                    database.subjectDao().getSubjectCount();
+
+            int pendingCount =
+                    database.assignmentDao().getPendingAssignmentCount();
 
             runOnUiThread(() -> {
 
@@ -136,10 +138,13 @@ public class MainActivity extends AppCompatActivity {
                         String.format("%02d", subjectCount)
                 );
 
+                txtPendingCount.setText(
+                        String.format("%02d", pendingCount)
+                );
+
             });
 
         });
-
     }
 
     @Override
@@ -147,9 +152,8 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
 
         if (databaseExecutor != null) {
-            loadSubjectCount();
+            loadCounts();
         }
-
     }
 
     @Override
@@ -159,7 +163,5 @@ public class MainActivity extends AppCompatActivity {
         if (databaseExecutor != null) {
             databaseExecutor.shutdown();
         }
-
     }
-
 }
