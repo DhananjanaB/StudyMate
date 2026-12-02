@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Screen Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Assignment"
+            android:textColor="#263238"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Keep track of your assignments"
+            android:textColor="#78909C"
+            android:textSize="14sp" />
+
+        <!-- Assignment Title Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Assignment Title"
+            android:textColor="#37474F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Assignment Title -->
+        <EditText
+            android:id="@+id/etAssignmentTitle"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/subject_item_background"
+            android:hint="Enter assignment title"
+            android:inputType="textCapSentences"
+            android:padding="14dp"
+            android:textColor="#263238"
+            android:textColorHint="#B0A0A5"
+            android:textSize="14sp" />
+
+        <!-- Description Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Description"
+            android:textColor="#37474F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Description -->
+        <EditText
+            android:id="@+id/etAssignmentDescription"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/subject_item_background"
+            android:gravity="top"
+            android:hint="Enter assignment details"
+            android:inputType="textCapSentences|textMultiLine"
+            android:padding="14dp"
+            android:textColor="#263238"
+            android:textColorHint="#B0A0A5"
+            android:textSize="14sp" />
+
+        <!-- Subject Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Select Subject"
+            android:textColor="#37474F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Subject Spinner -->
+        <Spinner
+            android:id="@+id/spinnerSubjects"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/subject_item_background"
+            android:padding="10dp" />
+
+        <!-- Due Date Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Due Date"
+            android:textColor="#37474F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Due Date -->
+        <TextView
+            android:id="@+id/txtDueDate"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/subject_item_background"
+            android:gravity="center_vertical"
+            android:padding="14dp"
+            android:text="Select Due Date"
+            android:textColor="#78909C"
+            android:textSize="14sp" />
+
+        <!-- Due Time Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Due Time"
+            android:textColor="#37474F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Due Time -->
+        <TextView
+            android:id="@+id/txtDueTime"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/subject_item_background"
+            android:gravity="center_vertical"
+            android:padding="14dp"
+            android:text="Select Due Time"
+            android:textColor="#78909C"
+            android:textSize="14sp" />
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/btnSaveAssignment"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="#E91E63"
+            android:text="Save Assignment"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

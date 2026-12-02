@@ -75,6 +75,20 @@ public class MainActivity extends AppCompatActivity {
 
         });
 
+        // Add Task Button
+        Button btnAddTask = findViewById(R.id.btnAddTask);
+
+        btnAddTask.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    AddAssignmentActivity.class
+            );
+
+            startActivity(intent);
+
+        });
+
         // Subjects Card Navigation
         LinearLayout cardSubjects = findViewById(R.id.cardSubjects);
 
