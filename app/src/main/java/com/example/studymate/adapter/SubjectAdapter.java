@@ -1,5 +1,6 @@
 package com.example.studymate.adapter;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.studymate.EditSubjectActivity;
 import com.example.studymate.R;
 import com.example.studymate.data.entity.Subject;
 
@@ -56,6 +58,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
         int color;
 
         switch (colorName) {
+
             case "Blue":
                 color = Color.parseColor("#64B5F6");
                 break;
@@ -79,6 +82,20 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
         }
 
         holder.viewSubjectColor.setBackgroundColor(color);
+
+        // Open Edit Subject Screen when a subject is clicked
+        holder.itemView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    v.getContext(),
+                    EditSubjectActivity.class
+            );
+
+            intent.putExtra("subjectId", subject.getSubjectId());
+
+            v.getContext().startActivity(intent);
+
+        });
     }
 
     @Override
