@@ -13,6 +13,14 @@
         android:theme="@style/Theme.StudyMate">
 
         <activity
+            android:name=".ExamsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AddExamActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".AssignmentsActivity"
             android:exported="false" />
 

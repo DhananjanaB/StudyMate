@@ -1,3 +1,4 @@
+
 package com.example.studymate;
 
 import android.content.Intent;
@@ -24,7 +25,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView txtPendingCount;
 
     private StudyMateDatabase database;
-
     private ExecutorService databaseExecutor;
 
     @Override
@@ -69,12 +69,10 @@ public class MainActivity extends AppCompatActivity {
         Button btnAddSubject = findViewById(R.id.btnAddSubject);
 
         btnAddSubject.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     MainActivity.this,
                     AddSubjectActivity.class
             );
-
             startActivity(intent);
         });
 
@@ -82,12 +80,10 @@ public class MainActivity extends AppCompatActivity {
         Button btnAddTask = findViewById(R.id.btnAddTask);
 
         btnAddTask.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     MainActivity.this,
                     AddAssignmentActivity.class
             );
-
             startActivity(intent);
         });
 
@@ -95,12 +91,10 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout cardSubjects = findViewById(R.id.cardSubjects);
 
         cardSubjects.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     MainActivity.this,
                     SubjectsActivity.class
             );
-
             startActivity(intent);
         });
 
@@ -108,14 +102,27 @@ public class MainActivity extends AppCompatActivity {
         View cardPendingTasks = findViewById(R.id.cardPendingTasks);
 
         cardPendingTasks.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     MainActivity.this,
                     AssignmentsActivity.class
             );
-
             startActivity(intent);
         });
+
+        // Exam Countdown Navigation
+        TextView txtExamName = findViewById(R.id.txtExamName);
+        TextView txtExamCountdown = findViewById(R.id.txtExamCountdown);
+
+        View.OnClickListener examClickListener = v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    ExamsActivity.class
+            );
+            startActivity(intent);
+        };
+
+        txtExamName.setOnClickListener(examClickListener);
+        txtExamCountdown.setOnClickListener(examClickListener);
 
         // Load Counts
         loadCounts();
